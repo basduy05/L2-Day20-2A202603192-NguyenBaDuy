@@ -1,24 +1,30 @@
-# Hướng dẫn nạp 12 CVAT Job — Chia đều 100% cho 4 thành viên (Mỗi người 3 clip = 60 frame)
+# Hướng dẫn nhập 12 Job Round 1 lên CVAT (`team01` — Chia đều 60 frame/người)
 
-> **Khuyến nghị nhanh nhất:** Chạy `python scripts/run_lab20.py` → chọn **`[1]`** để tự động tạo Project + 12 Job + giao đúng 4 thành viên theo **Họ tên & Mã học viên** qua CVAT API. Nếu kéo thả thủ công, làm theo 3 bước dưới đây.
+Toàn bộ 10 clip (`c01`–`c10`, mỗi clip 20 ảnh `1280×720`, đặt tên chuẩn `team01_cXX_%03d.jpg`) đã được đóng gói sẵn thành **12 file `.zip` Round 1** (chia đều **3 clip = 60 frame/người**, mỗi overlap clip 2 người check chéo độc lập).
 
-## Bước 1: Tạo 1 Project chung trên CVAT
-1. Vào CVAT → **Projects** → **+ Create a new project** (`AI20K_Day20_RoadSVM_NhomX`).
-2. Ở mục **Labels**, chuyển sang tab **Raw**, dán toàn bộ nội dung file `../cvat_labels_road_v0.json` → bấm **Submit**.
-3. Khi phần tử đường bị xe máy/ô tô che khuất → bấm phím tắt **`Q`** để bật cờ **`occluded`**.
+## Cách 1: Tự động qua CVAT API (Khuyến nghị)
+```powershell
+python scripts/cvat_auto_assign.py --round 1 --sync-labels
+```
+*(Muốn tạo riêng cho 1 thành viên, thêm `--only-member duy`.)*
 
-## Bước 2: Kéo thả 12 file `.zip` (Chia đều: mỗi người đúng 1 Overlap + 2 Clip riêng = 60 frame)
+## Cách 2: Kéo thả thủ công bằng `.zip`
+1. Tạo Project trên CVAT và dán toàn bộ nội dung [cvat_labels_road_v0.json](../cvat_labels_road_v0.json) vào tab **Raw** (5 lớp chính gọn nhẹ, `traffic_light.color` bật `mutable=true`).
+2. Tạo 12 Task theo bảng dưới đây (chọn **Sorting method = Lexicographical**):
 
-| Thành viên (Round 1) | 1 Overlap Clip *(2 người/clip để check IAA)* | 2 Clip riêng | Tổng tải |
-| :--- | :--- | :--- | :---: |
-| **Nguyễn Bá Duy** *(+ Data Lead)* | `team_c01_duy.zip` *(Cặp 1: Duy ↔ Nhật Anh)* | `team_c03_duy.zip`, `team_c04_duy.zip` | **3 clip (60 frame)** |
-| **Hoàng Nhật Anh** *(+ Pre-label & IAA Lead)* | `team_c01_nhatanh.zip` *(Cặp 1: Duy ↔ Nhật Anh)* | `team_c05_nhatanh.zip`, `team_c06_nhatanh.zip` | **3 clip (60 frame)** |
-| **Nguyễn Đức Cường** *(+ Reviewer R1)* | `team_c02_cuong.zip` *(Cặp 2: Cường ↔ Hùng)* | `team_c07_cuong.zip`, `team_c08_cuong.zip` | **3 clip (60 frame)** |
-| **Phạm Mạnh Hùng** *(+ Guideline Owner R1)* | `team_c02_hung.zip` *(Cặp 2: Cường ↔ Hùng)* | `team_c09_hung.zip`, `team_c10_hung.zip` | **3 clip (60 frame)** |
+| STT | File `.zip` trong `cvat_jobs/` | Clip | Loại | Cảnh & Điều kiện | Người gán Round 1 *(60f/người)* |
+| :-: | :--- | :---: | :---: | :--- | :--- |
+| 1 | `team01_c02_HV01_duy.zip` | `c02` | **Overlap 2** | `hem_vach_mo` (`ngay`) | Nguyễn Bá Duy (`HV01`) |
+| 2 | `team01_c09_HV01_duy.zip` | `c09` | Private *(Ban đêm)* | `nhieu_bien` (**`dem`**) | Nguyễn Bá Duy (`HV01`) |
+| 3 | `team01_c03_HV01_duy.zip` | `c03` | Private *(Pre-label)* | `giao_lo_co_den` (`ngay`) | Nguyễn Bá Duy (`HV01`) |
+| 4 | `team01_c02_HV02_anh.zip` | `c02` | **Overlap 2** | `hem_vach_mo` (`ngay`) | Hoàng Nhật Anh (`HV02`) |
+| 5 | `team01_c04_HV02_anh.zip` | `c04` | Private | `vach_ro` (`ngay`) | Hoàng Nhật Anh (`HV02`) |
+| 6 | `team01_c06_HV02_anh.zip` | `c06` | Private | `hem_vach_mo` (`ngay`) | Hoàng Nhật Anh (`HV02`) |
+| 7 | `team01_c01_HV03_cuong.zip` | `c01` | **Overlap 1** | `giao_lo_co_den` (`ngay`) | Nguyễn Đức Cường (`HV03`) |
+| 8 | `team01_c05_HV03_cuong.zip` | `c05` | Private | `vach_ro` (`ngay`) | Nguyễn Đức Cường (`HV03`) |
+| 9 | `team01_c07_HV03_cuong.zip` | `c07` | Private | `nhieu_bien` (`ngay`) | Nguyễn Đức Cường (`HV03`) |
+| 10 | `team01_c01_HV04_hung.zip` | `c01` | **Overlap 1** | `giao_lo_co_den` (`ngay`) | Phạm Mạnh Hùng (`HV04`) |
+| 11 | `team01_c08_HV04_hung.zip` | `c08` | Private | `nhieu_bien` (`ngay`) | Phạm Mạnh Hùng (`HV04`) |
+| 12 | `team01_c10_HV04_hung.zip` | `c10` | Private | `giao_lo_co_den` (`ngay`) | Phạm Mạnh Hùng (`HV04`) |
 
-- **Tổng 8 clip riêng:** `c03`–`c10` (**160 frame**), chia đều **2 clip/người**.
-- **Tổng 2 clip overlap:** `c01` (**Duy ↔ Nhật Anh**) & `c02` (**Cường ↔ Hùng**) = **40 frame** — mỗi clip overlap do **đúng 2 người làm độc lập để check IAA**, giúp tải mỗi bạn giảm xuống còn **60 frame** (rất nhẹ trong 30 phút!).
-- **Round 2 (Task 6 — Đổi vai & Đổi chéo overlap lúc 11:50):** Chạy chọn **`[2]`** trong `run_lab20.py` để tạo 4 job Round 2: **Duy ↔ Nhật Anh** sang sửa `c02`, **Cường ↔ Hùng** sang sửa `c01` theo Guideline v1 (mỗi người chỉ làm 1 clip = 20 frame, hoàn toàn khách quan!).
-
-## Bước 3: Export & Chạy kiểm tra tự động
-- Export mỗi task theo định dạng **`CVAT for video 1.1`**, bỏ tick *Save images* (hoặc chọn **`[4]`** trong `run_lab20.py` để script tự tải toàn bộ XML, kiểm lỗi QC 2, đo IAA cho cả 2 cặp `c01` & `c02` và gộp 200 frame!).
+3. **Export:** Sau khi gán xong, vào **Menu → Export job dataset → Format: `CVAT for video 1.1` → Bỏ chọn `Save images`** và lưu file `.xml` vào thư mục `cvat_export/` theo đúng tên task (VD: `team01_c02_HV01_duy.xml`).

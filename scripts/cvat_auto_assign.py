@@ -45,9 +45,9 @@ DEFAULT_MEMBERS = [
         "student_id": "",
         "cvat_username": "",
         "role_r1": "Annotator + Data Lead",
-        "role_r2": "Reviewer (QC 2 & Memo)",
-        "clips_r1": ["c01", "c03", "c04"],
-        "clips_r2": ["c02"],
+        "role_r2": "Reviewer R2 (Gold c02, QC 2 & Memo)",
+        "clips_r1": ["c02", "c09", "c03"],
+        "clips_r2": ["c01"],
     },
     {
         "slot": "m2",
@@ -55,29 +55,29 @@ DEFAULT_MEMBERS = [
         "student_id": "",
         "cvat_username": "",
         "role_r1": "Annotator + Pre-label & IAA Lead",
-        "role_r2": "Guideline Owner (v1 & IAA v1)",
-        "clips_r1": ["c01", "c05", "c06"],
-        "clips_r2": ["c02"],
+        "role_r2": "Guideline Owner R2 (v1, Changelog & IAA v1)",
+        "clips_r1": ["c02", "c04", "c06"],
+        "clips_r2": ["c01"],
     },
     {
         "slot": "m3",
         "full_name": "Nguyễn Đức Cường",
         "student_id": "",
         "cvat_username": "",
-        "role_r1": "Annotator + Reviewer R1",
+        "role_r1": "Annotator + Reviewer R1 (QC chéo & Ảnh CR)",
         "role_r2": "Annotator R2 + Gold Lead (c01)",
-        "clips_r1": ["c02", "c07", "c08"],
-        "clips_r2": ["c01"],
+        "clips_r1": ["c01", "c05", "c07"],
+        "clips_r2": ["c02"],
     },
     {
         "slot": "m4",
         "full_name": "Phạm Mạnh Hùng",
         "student_id": "",
         "cvat_username": "",
-        "role_r1": "Annotator + Guideline Owner R1",
-        "role_r2": "Annotator R2 + Gold Lead (c02) & Slide",
-        "clips_r1": ["c02", "c09", "c10"],
-        "clips_r2": ["c01"],
+        "role_r1": "Annotator + Guideline Owner R1 (v0, Edge-cases & CR)",
+        "role_r2": "Annotator R2 + Biên tập 5 Slide Present",
+        "clips_r1": ["c01", "c08", "c10"],
+        "clips_r2": ["c02"],
     },
 ]
 
@@ -232,6 +232,81 @@ class CvatClient:
         if resp.status_code >= 400:
             raise RuntimeError(f"Tao Project that bai ({resp.status_code}): {resp.text}")
         return resp.json()
+
+    def get_project_labels(self, project_id: int) -> list[dict[str, Any]]:
+        resp = self.session.get(
+            f"{self.base_url}/api/labels",
+            params=self._params({"project_id": project_id, "page_size": 100}),
+            timeout=20,
+        )
+        resp.raise_for_status()
+        return resp.json().get("results", [])
+
+    def sync_project_labels(self, project_id: int, desired_labels: list[dict[str, Any]]) -> None:
+        existing = {lb["name"]: lb for lb in self.get_project_labels(project_id)}
+
+        # Step 1: Delete removed or shrunk/incompatible attributes first (CVAT 2.x forbids shrinking select values in-place)
+        del_payload = []
+        for dl in desired_labels:
+            if dl["name"] not in existing:
+                continue
+            old_lb = existing[dl["name"]]
+            old_attrs = {a["name"]: a for a in old_lb.get("attributes", [])}
+            desired_by_name = {da["name"]: da for da in dl.get("attributes", [])}
+            attrs_to_del = []
+            for oa_name, oa in old_attrs.items():
+                if oa_name not in desired_by_name:
+                    attrs_to_del.append({"id": oa["id"], "deleted": True})
+                else:
+                    da = desired_by_name[oa_name]
+                    old_vals = list(oa.get("values", []))
+                    new_vals = list(da.get("values", []))
+                    # If any old value is removed or input_type/mutable changed -> delete & recreate cleanly
+                    if (
+                        any(v not in new_vals for v in old_vals)
+                        or oa.get("input_type") != da.get("input_type")
+                        or bool(oa.get("mutable")) != bool(da.get("mutable"))
+                    ):
+                        attrs_to_del.append({"id": oa["id"], "deleted": True})
+            if attrs_to_del:
+                del_payload.append({"id": old_lb["id"], "name": old_lb["name"], "attributes": attrs_to_del})
+
+        if del_payload:
+            r1 = self.session.patch(
+                f"{self.base_url}/api/projects/{project_id}",
+                params=self._params(),
+                json={"labels": del_payload},
+                timeout=30,
+            )
+            if r1.status_code >= 400:
+                raise RuntimeError(f"Xoa thuoc tinh cu cua Project {project_id} that bai ({r1.status_code}): {r1.text}")
+            existing = {lb["name"]: lb for lb in self.get_project_labels(project_id)}
+
+        # Step 2: Upsert all desired labels & attributes cleanly
+        payload_labels = []
+        for dl in desired_labels:
+            item = dict(dl)
+            if dl["name"] in existing:
+                old_lb = existing[dl["name"]]
+                item["id"] = old_lb["id"]
+                old_attrs = {a["name"]: a for a in old_lb.get("attributes", [])}
+                new_attrs = []
+                for da in dl.get("attributes", []):
+                    a_item = dict(da)
+                    if da["name"] in old_attrs:
+                        a_item["id"] = old_attrs[da["name"]]["id"]
+                    new_attrs.append(a_item)
+                item["attributes"] = new_attrs
+            payload_labels.append(item)
+        resp = self.session.patch(
+            f"{self.base_url}/api/projects/{project_id}",
+            params=self._params(),
+            json={"labels": payload_labels},
+            timeout=30,
+        )
+        if resp.status_code >= 400:
+            raise RuntimeError(f"Dong bo nhan Project {project_id} that bai ({resp.status_code}): {resp.text}")
+        print(f"[OK] Da dong bo {len(desired_labels)} nhan Road v2.0/Day 11 cho Project ID={project_id}")
 
     def create_task(
         self,
@@ -441,6 +516,7 @@ def run_online_assign(
     username_arg: str | None = None,
     password_arg: str | None = None,
     auto_yes: bool = False,
+    sync_labels: bool = False,
 ) -> None:
     if not LABELS_FILE.exists():
         raise FileNotFoundError(f"Khong tim thay file nhan {LABELS_FILE}")
@@ -472,6 +548,8 @@ def run_online_assign(
         proj = client.create_project(proj_name, labels)
         project_id = proj["id"]
         print(f"[OK] Da tao CVAT Project '{proj_name}' (id={project_id})")
+    elif sync_labels:
+        client.sync_project_labels(project_id, labels)
 
     plan = filter_plan(build_job_plan(cfg, round_num), only_member)
     created_tasks = list(existing_manifest.get("tasks", []))
@@ -520,13 +598,14 @@ def run_online_assign(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Tu dong chia 10 clip (200 frame) len CVAT theo Ho ten & Ma HV.")
-    parser.add_argument("--round", type=int, choices=[1, 2], default=1, help="Chon Round 1 (16 job) hoac Round 2 (8 job doi vai).")
+    parser.add_argument("--round", type=int, choices=[1, 2], default=1, help="Chon Round 1 (12 job chuan HTML) hoac Round 2 (4 job doi vai).")
     parser.add_argument("--only-member", type=str, default=None, help="Chi tao job cho 1 thanh vien (VD: duy, nhatanh, cuong, hung hoac m1..m4).")
     parser.add_argument("--url", type=str, default=None, help="URL CVAT (mac dinh http://localhost:8080).")
     parser.add_argument("--org", type=str, default=None, help="Ten Organization CVAT.")
     parser.add_argument("--username", type=str, default=None, help="Username CVAT.")
     parser.add_argument("--password", type=str, default=None, help="Password CVAT (hoac dung bien moi truong CVAT_PASSWORD).")
     parser.add_argument("--yes", action="store_true", help="Chay tu dong khong hoi xac nhan.")
+    parser.add_argument("--sync-labels", action="store_true", help="Dong bo lai nhan Project hien co theo cvat_labels_road_v0.json.")
     parser.add_argument("--offline", action="store_true", help="Chi dong goi .zip theo Ma HV & xuat bang phan cong, khong goi API.")
     parser.add_argument("--reconfigure", action="store_true", help="Nhap lai Ho ten, Ma HV va CVAT username cua 4 thanh vien.")
     args = parser.parse_args()
@@ -559,6 +638,7 @@ def main() -> None:
             username_arg=args.username,
             password_arg=args.password,
             auto_yes=args.yes,
+            sync_labels=args.sync_labels,
         )
 
 

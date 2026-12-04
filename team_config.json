@@ -7,14 +7,14 @@
       "student_id": "HV01",
       "cvat_username": "basduy05",
       "role_r1": "Annotator + Data Lead",
-      "role_r2": "Reviewer (QC 2 & Memo)",
+      "role_r2": "Reviewer R2 (Gold c02, QC 2 & Memo)",
       "clips_r1": [
-        "c01",
-        "c03",
-        "c04"
+        "c02",
+        "c09",
+        "c03"
       ],
       "clips_r2": [
-        "c02"
+        "c01"
       ],
       "short_tag": "HV01_duy"
     },
@@ -24,14 +24,14 @@
       "student_id": "HV02",
       "cvat_username": "",
       "role_r1": "Annotator + Pre-label & IAA Lead",
-      "role_r2": "Guideline Owner (v1 & IAA v1)",
+      "role_r2": "Guideline Owner R2 (v1, Changelog & IAA v1)",
       "clips_r1": [
-        "c01",
-        "c05",
+        "c02",
+        "c04",
         "c06"
       ],
       "clips_r2": [
-        "c02"
+        "c01"
       ],
       "short_tag": "HV02_anh"
     },
@@ -40,15 +40,15 @@
       "full_name": "Nguyễn Đức Cường",
       "student_id": "HV03",
       "cvat_username": "",
-      "role_r1": "Annotator + Reviewer R1",
+      "role_r1": "Annotator + Reviewer R1 (QC chéo & Ảnh CR)",
       "role_r2": "Annotator R2 + Gold Lead (c01)",
       "clips_r1": [
-        "c02",
-        "c07",
-        "c08"
+        "c01",
+        "c05",
+        "c07"
       ],
       "clips_r2": [
-        "c01"
+        "c02"
       ],
       "short_tag": "HV03_cuong"
     },
@@ -57,15 +57,15 @@
       "full_name": "Phạm Mạnh Hùng",
       "student_id": "HV04",
       "cvat_username": "",
-      "role_r1": "Annotator + Guideline Owner R1",
-      "role_r2": "Annotator R2 + Gold Lead (c02) & Slide",
+      "role_r1": "Annotator + Guideline Owner R1 (v0, Edge-cases & CR)",
+      "role_r2": "Annotator R2 + Biên tập 5 Slide Present",
       "clips_r1": [
-        "c02",
-        "c09",
+        "c01",
+        "c08",
         "c10"
       ],
       "clips_r2": [
-        "c01"
+        "c02"
       ],
       "short_tag": "HV04_hung"
     }

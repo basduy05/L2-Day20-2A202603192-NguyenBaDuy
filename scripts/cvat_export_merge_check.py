@@ -195,10 +195,11 @@ def check_dataset_qc() -> dict[str, Any]:
                     continue
                 src_rows[cid] = row
                 lic = (row.get("licence_or_consent") or "").strip()
-                if not lic or "KIEM_TRA" in lic.upper() or "DIEN_" in lic.upper():
+                if not lic or any(k in lic.upper() for k in ("KIEM_TRA", "DIEN_", "CAN_XAC_MINH", "CAN_DIEN")):
                     issues_heavy.append(f"QCD-25 ({cid}): Chua dien/xac nhan giay phep hop le ('{lic}') -> Hold")
-                if not (row.get("url_or_owner") or "").strip():
-                    issues_heavy.append(f"QCD-25 ({cid}): Thieu url_or_owner -> Hold")
+                url_val = (row.get("url_or_owner") or "").strip()
+                if not url_val or "CAN_DIEN" in url_val.upper():
+                    issues_heavy.append(f"QCD-25 ({cid}): Thieu/chua dien url_or_owner ('{url_val}') -> Hold")
 
     # Kiem 10 clip x 20 frame (QCD-27)
     for i in range(1, 11):

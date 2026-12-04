@@ -2,18 +2,19 @@
 
 ## 1. Kiểm tra Dữ liệu (`QCD-25`, `QCD-27`)
 - **Số clip / frame đã kiểm:** `10` clip / `200` frame
-- **Lỗi nặng (`QCD-25`):** `10`
+- **Lỗi nặng (`QCD-25`):** `11`
 - **Lỗi nhẹ (`QCD-27`):** `0`
-  - ⚠️ QCD-25 (c01): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c02): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c03): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c04): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c05): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c06): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c07): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c08): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c09): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
-  - ⚠️ QCD-25 (c10): Chua dien/xac nhan giay phep hop le ('KIEM_TRA_GIAY_PHEP_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c01): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c02): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c03): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c04): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c05): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c06): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c07): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c08): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c09): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
+  - ⚠️ QCD-25 (c09): Thieu/chua dien url_or_owner ('CAN_DIEN_URL_YOUTUBE_VIDEO_DEM (Driving Hanoi 4K - Night Drive - Vietnam)') -> Hold
+  - ⚠️ QCD-25 (c10): Chua dien/xac nhan giay phep hop le ('CAN_XAC_MINH_CC_BY_TREN_YOUTUBE') -> Hold
 
 ## 2. Kiểm tra Chất lượng Video Track (`QCV-21..24`) từng File / Thành viên
 | File XML | Số Track | Số Hình | QCV-21 (ID) | QCV-22 (Flicker) | QCV-23 (Giật) | QCV-24 (Occluded) |
