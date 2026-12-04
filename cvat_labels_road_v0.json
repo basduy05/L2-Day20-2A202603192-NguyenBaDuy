@@ -1,0 +1,63 @@
+[
+  {
+    "name": "lane",
+    "color": "#ffd000",
+    "type": "polyline",
+    "attributes": [
+      {
+        "name": "style",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "dashed",
+        "values": ["solid", "dashed", "double", "other"]
+      },
+      {
+        "name": "color",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "white",
+        "values": ["white", "yellow"]
+      }
+    ]
+  },
+  {
+    "name": "drivable",
+    "color": "#2ecc71",
+    "type": "polygon",
+    "attributes": []
+  },
+  {
+    "name": "traffic_light",
+    "color": "#e74c3c",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "color",
+        "mutable": true,
+        "input_type": "select",
+        "default_value": "red",
+        "values": ["red", "yellow", "green", "off", "unknown"]
+      }
+    ]
+  },
+  {
+    "name": "traffic_sign",
+    "color": "#3498db",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "category",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "prohibitory",
+        "values": ["prohibitory", "warning", "mandatory", "indication", "auxiliary"]
+      }
+    ]
+  },
+  {
+    "name": "crosswalk",
+    "color": "#9b59b6",
+    "type": "polygon",
+    "attributes": []
+  }
+]
