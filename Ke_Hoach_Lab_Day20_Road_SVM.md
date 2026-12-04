@@ -30,24 +30,24 @@
 
 ---
 
-## 1. Phân vai nhóm 4 người & Cơ chế đổi vai (Round 1 ↔ Round 2)
+## 1. Phân vai nhóm 4 người — CHIA ĐỀU 100% (Mỗi người 4 Clip = 80 Frame) & Đổi vai Round 2
 
-Theo đúng yêu cầu của đề bài cho **nhóm 4 người**: `2 Annotator` (1 người kiêm `Data Lead`), `1 Reviewer`, `1 Guideline Owner`, và **đổi vai ở Round 2 (Task 6)**.
+Để đảm bảo **công bằng tuyệt đối khối lượng gán nhãn** (mỗi người gán đúng **2 overlap clip + 2 clip riêng = 4 clip = 80 frame**, khớp đúng khuyến nghị *"80–100 frame/người trong 30 phút"* của đề Lab) mà vẫn có người phụ trách rõ từng khâu và **đổi vai ở Round 2**:
 
 ```mermaid
 flowchart LR
-    subgraph R1["Round 1 (09:30 – 11:50)"]
-        D1["Nguyễn Bá Duy\nData Lead + Annotator 1\n(100 frame)"]
-        A1["Hoàng Nhật Anh\nPre-label Lead + Annotator 2\n(100 frame)"]
-        C1["Nguyễn Đức Cường\nReviewer\n(20 frame + Review)"]
-        H1["Phạm Mạnh Hùng\nGuideline Owner\n(20 frame + CR/Drive)"]
+    subgraph R1["Round 1 (09:30 – 11:50) · Mỗi người 4 clip = 80 frame"]
+        D1["Nguyễn Bá Duy\nData Lead + Annotator\nc01, c02 + c03, c04"]
+        A1["Hoàng Nhật Anh\nPre-label/IAA + Annotator\nc01, c02 + c05, c06"]
+        C1["Nguyễn Đức Cường\nReviewer R1 + Annotator\nc01, c02 + c07, c08"]
+        H1["Phạm Mạnh Hùng\nGuideline R1 + Annotator\nc01, c02 + c09, c10"]
     end
 
-    subgraph R2["Round 2 — Đổi vai (11:50 – 12:20)"]
-        D2["Nguyễn Bá Duy\nReviewer R2\n(Gold + QC 2 + Memo)"]
+    subgraph R2["Round 2 — Đổi vai (11:50 – 12:20) · Mỗi người sửa c01, c02 theo v1"]
+        D2["Nguyễn Bá Duy\nReviewer R2\n(QC 2 ≥ 60 nhãn + Memo)"]
         A2["Hoàng Nhật Anh\nGuideline Owner R2\n(v1 + Changelog + IAA v1)"]
-        C2["Nguyễn Đức Cường\nAnnotator 1 R2\n(Sửa c01, c02 theo v1)"]
-        H2["Phạm Mạnh Hùng\nAnnotator 2 R2\n(Sửa c01, c02 theo v1)"]
+        C2["Nguyễn Đức Cường\nGold Lead c01 + R2\n(Chốt c01_gold + Slide 4)"]
+        H2["Phạm Mạnh Hùng\nGold Lead c02 + R2\n(Chốt c02_gold + 5 Slide)"]
     end
 
     D1 --> D2
@@ -56,40 +56,39 @@ flowchart LR
     H1 --> H2
 ```
 
-### Bảng phân công chi tiết cho từng thành viên
+### Bảng phân công chi tiết cho 4 thành viên (Cân bằng 100%)
 
-| Thành viên | Vai Round 1 (09:30 – 11:50) | Vai Round 2 (11:50 – 12:20) | Đầu việc cụ thể & Sản phẩm phụ trách |
-| :--- | :--- | :--- | :--- |
-| **Nguyễn Bá Duy** | **Data Lead + Annotator 1** *(Cắt clip, CVAT & Gán 100f)* | **Reviewer (Round 2)** *(Team-Gold, QC 2 & Memo)* | • **Task 0:** Quét **1/4 đầu video** chọn 3 mốc (`c01`, `c03`, `c04`); gom đủ 10 mốc `start_time` chạy script `ffmpeg`/`make_clips` cắt 200 frame + `contact_sheet.jpg` + `check_dataset`; tạo task CVAT; trả lời Coach lúc 10:05.<br>• **Task 3 (R1):** Gán độc lập `c01`, `c02` (overlap) + `c03`, `c04`, `c05` (riêng) = **100 frame**.<br>• **Task 6 (R2):** So 2 bản Round 2 của Cường & Hùng để chốt **`team-gold`**; lấy mẫu **≥ 60 nhãn** clip riêng chấm `qc2_sheet.csv`; kiểm `QCD-25..27`; viết `decision.md` (5 dòng).<br>• **Present:** Nói Slide 1 (50s) & Slide 5 (45s). |
-| **Hoàng Nhật Anh** | **Annotator 2 + Pre-label Lead** *(Model Pre-label, IAA & Gán 100f)* | **Guideline Owner & Metrics (Round 2)** | • **Task 0:** Quét **1/4 thứ hai video** chọn 2 mốc (`c02` khó nhất làm Overlap 2 + `c06`); hỗ trợ tạo task CVAT.<br>• **Task 2:** Chạy model pre-label (hoặc gói dự phòng lớp) trên `c03`, chạy `prelabel_acceptance`, viết `prelabel_report.md` + 3 lỗi bỏ sót trên đường Hà Nội.<br>• **Task 3 (R1):** Gán độc lập `c01`, `c02` (overlap) + `c06`, `c07`, `c08` (riêng) = **100 frame**.<br>• **Task 4 & 6:** Chạy `iaa_video` (v0 & v1) và `gold_compare`, điền tab "Bảng đồng thuận" lớp, viết `iaa_report.md`.<br>• **Task 6 (R2):** Hoàn thiện `guideline_v1.pdf` + `changelog.md` gắn đủ mã CR, kiểm làm mờ biển số/mặt/GPS (`QCD-26`) trước khi nộp.<br>• **Present:** Nói Slide 3 (55s). |
-| **Nguyễn Đức Cường** | **Reviewer (Round 1)** *(Duyệt cảnh, Review chéo & Phân loại A–D)* | **Annotator 1 (Round 2)** *(Gán lại `c01`, `c02` theo v1)* | • **Task 0:** Quét **1/4 thứ ba video** chọn 3 mốc (`c07`, `c08` nhiều biển báo + `c09` đoạn bóng râm/gầm cầu/ánh sáng khó); kiểm 10 mốc cách xa nhau, không trùng cảnh, không mờ/chói trên `contact_sheet.jpg`.<br>• **Task 1:** Gán thử 1/3 frame mẫu, soi lỗ hổng diễn giải của Guideline v0.<br>• **Task 3 (R1):** Gán 1 clip riêng `c09` (**20 frame**), sau đó kiểm chéo clip riêng của Duy, Nhật Anh, Hùng + chạy `check_tracks` bắt sớm `QCV-21..24`.<br>• **Task 5:** Dẫn dắt phân loại bất đồng A–D; chụp & **làm mờ biển số xe, mặt người, GPS** ảnh bằng chứng.<br>• **Task 6 (R2):** Sửa độc lập các track bị ảnh hưởng theo Guideline v1 trên `c01`, `c02` (không trao đổi với Hùng).<br>• **Present:** Nói Slide 4 (50s). |
-| **Phạm Mạnh Hùng** | **Guideline Owner (Round 1)** *(Guideline v0, `sources.csv`, CR Form & Slide)* | **Annotator 2 (Round 2)** *(Gán lại `c01`, `c02` theo v1)* | • **Task 0:** Quét **1/4 cuối video** chọn 2 mốc (`c05` vạch rõ + `c10` tổng hợp); lập thư mục Drive nhóm & điền đủ 10 dòng `sources.csv`.<br>• **Task 1:** Viết `guideline_v0.pdf` đúng **1 trang** (5 lớp chính, 5 quy tắc video, vùng không gán, ca chưa rõ), gán thử 1/3 frame.<br>• **Task 3 (R1):** Gán 1 clip riêng `c10` (**20 frame**), chuẩn hóa tên toàn bộ file trong `cvat_export/`.<br>• **Task 5:** Hoàn thiện `edge_cases.csv` (≥ 5 ca), gửi **≥ 3 Google Form CR** lên lớp, theo dõi Coach duyệt.<br>• **Task 6 (R2):** Sửa độc lập các track bị ảnh hưởng theo Guideline v1 trên `c01`, `c02` (không trao đổi với Cường).<br>• **Task 7 & Present:** Biên tập hoàn thiện `present.pdf` (5 slide), nói Slide 2 (40s). |
+| Thành viên | Vai Round 1 (09:30 – 11:50) | Clip Round 1 *(Chia đều)* | Vai Round 2 (11:50 – 12:20) | Đầu việc điều hành & Sản phẩm phụ trách |
+| :--- | :--- | :---: | :--- | :--- |
+| **Nguyễn Bá Duy** | **Annotator + Data Lead** | `c01`, `c02` *(OV)*<br>`c03`, `c04` *(riêng)*<br>**= 4 clip (80f)** | **Reviewer R2** *(+ sửa `c01`, `c02` v1)* | • **R1:** Quản lý `sources.csv`, 200 frame, chạy `run_lab20.py` tạo 16 Job lên CVAT, trả lời Coach lúc 10:05.<br>• **R2:** Chấm mẫu ≥ 60 nhãn trên clip riêng (`c05`–`c10`), kiểm `QCD-25..27`, viết `decision.md`.<br>• **Present:** Slide 1 (50s) & Slide 5 (45s). |
+| **Hoàng Nhật Anh** | **Annotator + Pre-label & IAA Lead** | `c01`, `c02` *(OV)*<br>`c05`, `c06` *(riêng)*<br>**= 4 clip (80f)** | **Guideline Owner R2** *(+ sửa `c01`, `c02` v1)* | • **R1:** Chạy Pre-label trên `c03`, viết `prelabel_report.md`; chạy `cvat_export_merge_check.py` đo IAA 6 cặp v0.<br>• **R2:** Hoàn thiện `guideline_v1.pdf` + `changelog.md` gắn mã CR, chạy IAA 6 cặp v1 & gộp 200 frame, kiểm `QCD-26`.<br>• **Present:** Slide 3 (55s). |
+| **Nguyễn Đức Cường** | **Annotator + Reviewer R1** | `c01`, `c02` *(OV)*<br>`c07`, `c08` *(riêng)*<br>**= 4 clip (80f)** | **Annotator R2 + Gold Lead (`c01`)** | • **R1:** Kiểm duyệt `contact_sheet.jpg`, kiểm chéo lỗi `QCV-21..24`, dẫn phân loại bất đồng A–D Task 5, làm mờ biển số/mặt người ảnh CR.<br>• **R2:** Sửa `c01`, `c02` theo v1 & chốt **`team_c01_gold.xml`**.<br>• **Present:** Slide 4 (50s). |
+| **Phạm Mạnh Hùng** | **Annotator + Guideline Owner R1** | `c01`, `c02` *(OV)*<br>`c09`, `c10` *(riêng)*<br>**= 4 clip (80f)** | **Annotator R2 + Gold Lead (`c02`) & Slide** | • **R1:** Viết `guideline_v0.pdf` (1 trang), giữ Drive nhóm, chốt `edge_cases.csv` (≥ 5 ca) & gửi ≥ 3 Form CR.<br>• **R2:** Sửa `c01`, `c02` theo v1, chốt **`team_c02_gold.xml`**, biên tập `present.pdf` (5 slide).<br>• **Present:** Slide 2 (40s). |
+
+> **Ưu điểm vượt trội của phương án chia đều 4×4:**
+> - **Mỗi người đúng 80 frame** (thay vì 100f vs 20f): gán xong trong ~18 phút (4–5 phút/clip), dư 12 phút trong Task 3 để chạy kiểm chéo và chỉnh lỗi sớm.
+> - **Đo IAA siêu chắc chắn:** Vì cả 4 người đều gán độc lập `c01`, `c02`, script `cvat_export_merge_check.py` tự động tính **đủ 6 cặp so sánh ($\binom{4}{2}=6$)** và **trung bình toàn nhóm** cho cả v0 và v1!
 
 ---
 
-## 2. Chiến lược chia 4 khúc video `Pm75pYEMQEs` để cắt đủ 10 Clip (200 Frame)
+## 2. Danh sách 10 Clip đã cắt sạch từ `Pm75pYEMQEs` (200 Frame · `QCD-27: 0 lỗi`)
 
-Thay vì 1 người ngồi xem hết cả video dài rất mất thời gian, **cả 4 người mở cùng file video đã tải (hoặc xem trực tiếp trên YouTube)**, mỗi người quét **1/4 thời lượng video** trong đúng **5 phút đầu Task 0** để nhặt ra **10 đoạn 4 giây cách xa nhau (tối thiểu cách nhau 30–60 giây)**, đảm bảo phủ trọn 4 loại cảnh bắt buộc trên tuyến Vành đai 2.5 (Tây Hồ – Cầu Giấy – Hoàng Mai, Hà Nội):
+Tất cả 10 clip đã được trích xuất sẵn vào `frames/c01/`…`frames/c10/` (chuẩn `1280×720`, `5 fps`, **0 frame trùng lặp**), đóng gói thành **16 file `.zip`** trong `cvat_jobs/` và nạp tự động qua `python scripts/run_lab20.py`:
 
-| Clip ID | Vai trò | Loại cảnh bắt buộc | Kịch bản cần nhặt trong `Pm75pYEMQEs` | Người quét tìm `start_time` | Người gán Round 1 |
-| :---: | :---: | :--- | :--- | :--- | :--- |
-| **`c01`** | **Overlap 1** *(Khó nhất)* | Giao lộ có đèn (`giao_lo_co_den`) | Ngã tư lớn có đèn tín hiệu đổi màu hoặc có mũi tên/đếm ngược + đông xe máy chờ đèn | **Nguyễn Bá Duy** *(Khúc 1/4 đầu)* | **Duy** + **Nhật Anh** *(độc lập)* |
-| **`c02`** | **Overlap 2** *(Khó nhất)* | Hẻm / vạch mờ (`hem_vach_mo`) | Đoạn đường hẹp / nút thắt Vành đai 2.5 vạch mờ hoặc không vạch, xe máy cắt ngang che mặt đường liên tục | **Hoàng Nhật Anh** *(Khúc 2/4)* | **Duy** + **Nhật Anh** *(độc lập)* |
-| **`c03`** | Clip riêng 1 | Giao lộ có đèn (`giao_lo_co_den`) | Ngã tư có đèn + vạch dừng + vạch qua đường *(dùng làm clip test **Task 2 Pre-label**)* | **Nguyễn Bá Duy** *(Khúc 1/4 đầu)* | **Nguyễn Bá Duy** |
-| **`c04`** | Clip riêng 2 | Đường vạch rõ (`vach_ro`) | Đoạn đại lộ mở rộng thẳng, vạch phân làn trắng đứt/liền rõ nét | **Nguyễn Bá Duy** *(Khúc 1/4 đầu)* | **Nguyễn Bá Duy** |
-| **`c05`** | Clip riêng 3 | Đường vạch rõ (`vach_ro`) | Đoạn có vạch tim đường màu vàng hoặc vạch liền/mũi tên rõ nét | **Phạm Mạnh Hùng** *(Khúc 4/4 cuối)* | **Nguyễn Bá Duy** |
-| **`c06`** | Clip riêng 4 | Hẻm / vạch mờ (`hem_vach_mo`) | Đoạn đường cũ / khu dân cư ven Vành đai 2.5 mờ vạch hoặc không kẻ làn | **Hoàng Nhật Anh** *(Khúc 2/4)* | **Hoàng Nhật Anh** |
-| **`c07`** | Clip riêng 5 | Nhiều biển báo (`nhieu_bien`) | Cụm ≥ 3 biển báo QCVN 41 (cấm đỗ, cấm rẽ, chỉ dẫn làn đường) | **Nguyễn Đức Cường** *(Khúc 3/4)* | **Hoàng Nhật Anh** |
-| **`c08`** | Clip riêng 6 | Nhiều biển báo (`nhieu_bien`) | Đoạn gần cầu vượt / nút giao có biển chỉ dẫn lớn + biển phụ chữ tiếng Việt | **Nguyễn Đức Cường** *(Khúc 3/4)* | **Hoàng Nhật Anh** |
-| **`c09`** | Clip riêng 7 | Điều kiện khó *(Ánh sáng/bóng râm)* | Đoạn gầm cầu vượt / ngược nắng / bóng râm gắt hoặc khu vực đang thi công rào chắn | **Nguyễn Đức Cường** *(Khúc 3/4)* | **Nguyễn Đức Cường** |
-| **`c10`** | Clip riêng 8 | Tổng hợp (`vach_ro` / giao lộ) | Đoạn đường nội đô Hà Nội nhìn rõ mặt đường, kết hợp vạch + biển báo | **Phạm Mạnh Hùng** *(Khúc 4/4 cuối)* | **Phạm Mạnh Hùng** |
+| Clip ID | Vai trò | `start_time` | Loại cảnh | Mô tả cảnh thực tế (Vành đai 2.5 Hà Nội) | Người gán Round 1 |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| **`c01`** | **Overlap 1** *(Khó nhất)* | `00:10:35` | `giao_lo_co_den` | Ngã tư lớn đông xe máy (Grab) + ô tô cắt ngang + đèn xanh + crosswalk | **Cả 4 người** *(độc lập)* |
+| **`c02`** | **Overlap 2** *(Khó nhất)* | `00:08:40` | `nhieu_bien` | Gầm cầu vượt bóng râm + cụm ≥ 4 biển QCVN 41 + đèn + xe che vạch vàng | **Cả 4 người** *(độc lập)* |
+| **`c03`** | Clip riêng 1 *(Test Pre-label)* | `00:02:45` | `giao_lo_co_den` | Giao lộ rộng đang di chuyển có đèn tín hiệu + crosswalk + vạch dừng | **Nguyễn Bá Duy** |
+| **`c04`** | Clip riêng 2 | `00:00:33` | `vach_ro` | Cầu/đại lộ Vành đai 2.5: vạch vàng đôi tim đường + vạch trắng đứt rất rõ | **Nguyễn Bá Duy** |
+| **`c05`** | Clip riêng 3 | `00:01:30` | `vach_ro` | Đường vạch rõ + crosswalk + mép đường đỏ trắng | **Hoàng Nhật Anh** |
+| **`c06`** | Clip riêng 4 | `00:04:50` | `hem_vach_mo` | Nút giao/đoạn cua rộng không vạch + xe buýt/taxi/xe máy cắt ngang | **Hoàng Nhật Anh** |
+| **`c07`** | Clip riêng 5 | `00:05:20` | `nhieu_bien` | Cụm biển cấm & biển hiệu lệnh xanh bên trái + vạch làn đứt | **Nguyễn Đức Cường** |
+| **`c08`** | Clip riêng 6 | `00:07:43` | `hem_vach_mo` | Phố nội đô vạch mờ/mất vạch + xe máy & xe buýt sát lề | **Nguyễn Đức Cường** |
+| **`c09`** | Clip riêng 7 | `00:13:00` | `vach_ro` | Đại lộ đông ô tô & xe máy che làn liên tục + biển báo ven đường | **Phạm Mạnh Hùng** |
+| **`c10`** | Clip riêng 8 | `00:00:04` | `giao_lo_co_den` | Ngã tư đầu tuyến có đèn xanh + xe buýt điện, ô tô, xe máy + vạch làn | **Phạm Mạnh Hùng** |
 
-> **Tổng tải kiểm tra khớp 100% đề bài cho nhóm 4 người:**
-> - **Duy:** `c01`, `c02` (overlap) + `c03`, `c04`, `c05` (riêng) = **5 clip = 100 frame**.
-> - **Nhật Anh:** `c01`, `c02` (overlap) + `c06`, `c07`, `c08` (riêng) = **5 clip = 100 frame**.
-> - **Cường:** `c09` (riêng) = **1 clip = 20 frame** + kiểm chéo clip riêng.
-> - **Hùng:** `c10` (riêng) = **1 clip = 20 frame** + Guideline/Drive/CR.
-> - **Tổng dataset:** **10 clip × 20 frame = 200 frame**.
+> **Cách tự động chia lên CVAT & tải/gộp/check:** Chạy **`python scripts/run_lab20.py`** → chọn **`[1]`** (tạo Project + 16 Job Round 1 theo Họ tên & Mã HV), **`[2]`** (tạo 8 Job Round 2), **`[4]`** (tải toàn bộ XML → kiểm QC 2 → đo IAA 6 cặp → gộp 200 frame thành `merged_dataset/merged_annotations.xml`).
 
 ---
 
