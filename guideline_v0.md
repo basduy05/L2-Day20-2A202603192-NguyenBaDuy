@@ -32,6 +32,6 @@ Bộ 10 clip Hà Nội gồm 3 `giao_lo_co_den` (`c01`, `c03`, `c10`), 2 `vach_r
 ## 4. Ca còn mở & Quản lý thay đổi
 
 (1) Vạch mờ/ban đêm bị xe máy che (`c02`, `c06`, `c09`) khi nào ngừng vẽ `lane` và nối ID; (2) Vạch đôi (`double`) vẽ 1 hay 2 polyline; (3) `drivable` sau vật che; (4) Đèn mũi tên tách hay gộp; (5) Biển phụ tiếng Việt (`auxiliary`) & cụm biển giá long môn (`c09`) tách/gộp thế nào.  
-*Gán độc lập trên 2 cặp overlap (`c02`: Duy ↔ Nhật Anh; `c01`: Cường ↔ Hùng; 60f/người). Mọi thay đổi đi qua Form CR; chỉ lập `guideline_v1.pdf` + `changelog.md` gắn mã CR sau khi Coach duyệt.*
+*Gán độc lập trên 2 cặp overlap (`c01`: Duy ↔ Nhật Anh; `c02`: Cường ↔ Hùng; 60f/người). Mọi thay đổi đi qua Form CR; chỉ lập `guideline_v1.pdf` + `changelog.md` gắn mã CR sau khi Coach duyệt.*
 
 *(Chi tiết đối chiếu: [GUIDELINE.md](GUIDELINE.md).)*

@@ -23,7 +23,7 @@ def main() -> None:
         print("  LAB NGAY 20 · XUONG NHAN VIDEO ROAD/SVM — MENU TU DONG HOA CVAT")
         print("=" * 66)
         print("  [1] Nhap Ho ten + Ma HV & Tu dong tao Project + 12 Job Round 1 (chia deu 3 clip = 60f/nguoi)")
-        print("  [2] Tao them 4 Job Round 2 (Doi vai & doi cheo overlap: Duy+NhatAnh sua c01, Cuong+Hung sua c02)")
+        print("  [2] Tao them 4 Job Round 2 (Doi vai & doi cheo overlap: Duy+NhatAnh sua c02, Cuong+Hung sua c01)")
         print("  [3] Che do Offline: Nhap Ho ten + Ma HV -> dong goi 12 file .zip (3 file/nguoi) de keo tha tay")
         print("  [4] Tu dong Tai nhan XML tu CVAT -> Kiem QC 2 -> Do IAA -> Gop 200 frame")
         print("  [5] Kiem QC 2 -> Do IAA -> Gop 200 frame (tu cac file XML co san trong cvat_export/)")

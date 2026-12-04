@@ -4,10 +4,10 @@ Bài thực hành AI20K K5 về gán nhãn video giao thông bằng CVAT, kiểm
 
 - **Dữ liệu:** 10 clip (`c01`–`c10`), mỗi clip đúng 20 frame (`1280×720`, `5 fps`, đặt tên chuẩn `team01_cXX_%03d.jpg`, tổng **200 frame**, 0 frame trùng lặp), gồm **9 clip ban ngày + 1 clip ban đêm (`c09`)**, đủ 4 loại cảnh bắt buộc (`3 giao_lo_co_den`, `2 vach_ro`, `2 hem_vach_mo`, `3 nhieu_bien`).
 - **Phân công chia đều 60 frame/người (12 Job Round 1 / 4 Job Round 2 đổi chéo):**
-  - **Nguyễn Bá Duy (`HV01`):** `c02` *(OV2)*, **`c09` *(ban đêm)***, `c03` *(60f)* — R2 sửa `c01` + Reviewer R2 (`c02_gold`, QC 2, `decision.md`).
-  - **Hoàng Nhật Anh (`HV02`):** `c02` *(OV2)*, `c04`, `c06` *(60f)* — R2 sửa `c01` + Guideline Owner R2 (`v1`, `changelog.md`, IAA `v0 → v1`).
-  - **Nguyễn Đức Cường (`HV03`):** `c01` *(OV1)*, `c05`, `c07` *(60f)* — R2 sửa `c02` + Gold Lead `c01`.
-  - **Phạm Mạnh Hùng (`HV04`):** `c01` *(OV1)*, `c08`, `c10` *(60f)* — R2 sửa `c02` + biên tập 5 Slide Present.
+  - **Nguyễn Bá Duy (`HV01`):** `c01` *(OV1)*, **`c09` *(ban đêm)***, `c03` *(60f)* — R2 sửa `c02` + Reviewer R2 (`c01_gold`, QC 2, `decision.md`).
+  - **Hoàng Nhật Anh (`HV02`):** `c01` *(OV1)*, `c04`, `c06` *(60f)* — R2 sửa `c02` + Guideline Owner R2 (`v1`, `changelog.md`, IAA `v0 → v1`).
+  - **Nguyễn Đức Cường (`HV03`):** `c02` *(OV2)*, `c05`, `c07` *(60f)* — R2 sửa `c01` + Gold Lead `c02`.
+  - **Phạm Mạnh Hùng (`HV04`):** `c02` *(OV2)*, `c08`, `c10` *(60f)* — R2 sửa `c01` + biên tập 5 Slide Present.
 - **Hệ nhãn (`cvat_labels_road_v0.json`):** 5 lớp chính gọn nhẹ (`lane`, `drivable`, `traffic_light` với `color` `mutable=true`, `traffic_sign`, `crosswalk`).
 
 ## Chạy trên máy
@@ -22,7 +22,7 @@ python scripts/run_lab20.py
 | Chọn | Thao tác |
 | :---: | :--- |
 | `1` | Kết nối CVAT và tạo Project + 12 Job Round 1 (chia đều 3 clip = 60f/người). |
-| `2` | Tạo thêm 4 Job Round 2 (đổi vai & đổi chéo overlap: Duy+Nhật Anh sửa `c01`, Cường+Hùng sửa `c02`). |
+| `2` | Tạo thêm 4 Job Round 2 (đổi vai & đổi chéo overlap: Duy+Nhật Anh sửa `c02`, Cường+Hùng sửa `c01`). |
 | `3` | Chế độ Offline: đóng gói 12 file `.zip` (3 file/người) để nhập vào CVAT thủ công. |
 | `4` | Tải nhãn XML 1.1 theo `cvat_manifest.json`, chạy QC 2, tính IAA và gộp 200 frame. |
 | `5` | Chạy QC 2, tính IAA và gộp 200 frame từ các tệp XML có sẵn trong `cvat_export/`. |

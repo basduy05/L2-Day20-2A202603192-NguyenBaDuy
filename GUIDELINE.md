@@ -39,7 +39,7 @@ Trên bộ 10 clip Hà Nội của nhóm (3 `giao_lo_co_den`: `c01`, `c03`, `c10
 
 - **Câu hỏi mở chuẩn bị cho bước gán thử 3 frame (Task 1):** (1) Vạch mờ/ban đêm bị xe máy che (`c02`, `c06`, `c09`) khi nào ngừng vẽ `lane` và giới hạn nối ID; (2) `lane` vạch đôi (`double`) vẽ 1 hay 2 polyline; (3) `drivable` phần đường sau vật che; (4) `traffic_light` cụm đèn mũi tên tách hay gộp; (5) `traffic_sign` biển phụ tiếng Việt (`auxiliary`) và cụm biển giá long môn ban đêm (`c09`) tách hay gộp; (6) `crosswalk` bao toàn cụm hay tách theo dải phân cách.
 - **Phân công chia đều 60 frame/người (Round 1 — 12 Job):**
-  - Cặp Overlap 2 (`c02` — `hem_vach_mo`): **Duy** (`c02`, `c09` ban đêm, `c03`) ↔ **Nhật Anh** (`c02`, `c04`, `c06`) — làm độc lập, đo IAA `c02`.
-  - Cặp Overlap 1 (`c01` — `giao_lo_co_den`): **Cường** (`c01`, `c05`, `c07`) ↔ **Hùng** (`c01`, `c08`, `c10`) — làm độc lập, đo IAA `c01`.
-- **Round 2 (Đổi vai & Đổi chéo overlap — 20 frame/người):** **Duy & Nhật Anh** sửa độc lập `c01` theo v1 (`Cường` chốt `c01_gold`); **Cường & Hùng** sửa độc lập `c02` theo v1 (`Duy` chốt `c02_gold` + QC 2 ≥ 60 nhãn + `decision.md`; `Nhật Anh` hoàn thiện `guideline_v1.pdf` + `changelog.md` + IAA `v0 → v1`).
+  - Cặp Overlap 1 (`c01` — `giao_lo_co_den`): **Duy** (`c01`, `c09` ban đêm, `c03`) ↔ **Nhật Anh** (`c01`, `c04`, `c06`) — làm độc lập, đo IAA `c01`.
+  - Cặp Overlap 2 (`c02` — `hem_vach_mo`): **Cường** (`c02`, `c05`, `c07`) ↔ **Hùng** (`c02`, `c08`, `c10`) — làm độc lập, đo IAA `c02`.
+- **Round 2 (Đổi vai & Đổi chéo overlap — 20 frame/người):** **Duy & Nhật Anh** sửa độc lập `c02` theo v1 (`Cường` chốt `c02_gold`); **Cường & Hùng** sửa độc lập `c01` theo v1 (`Duy` chốt `c01_gold` + QC 2 ≥ 60 nhãn + `decision.md`; `Nhật Anh` hoàn thiện `guideline_v1.pdf` + `changelog.md` + IAA `v0 → v1`).
 - **Quản lý thay đổi:** Không sửa quy tắc bằng miệng (`−5đ`). Mọi thay đổi (loại B/C) đi qua Google Form CR; chỉ lập `guideline_v1.pdf` + `changelog.md` gắn mã CR sau khi có kết quả duyệt của Coach.

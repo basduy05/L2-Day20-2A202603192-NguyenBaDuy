@@ -12,14 +12,14 @@
       "student_id": "HV01",
       "cvat_username": "basduy05",
       "role_r1": "Annotator + Data Lead",
-      "role_r2": "Reviewer R2 (Gold c02, QC 2 & Memo)",
+      "role_r2": "Reviewer R2 (Gold c01, QC 2 & Memo)",
       "clips_r1": [
-        "c02",
+        "c01",
         "c09",
         "c03"
       ],
       "clips_r2": [
-        "c01"
+        "c02"
       ],
       "short_tag": "HV01_duy"
     },
@@ -31,12 +31,12 @@
       "role_r1": "Annotator + Pre-label & IAA Lead",
       "role_r2": "Guideline Owner R2 (v1, Changelog & IAA v1)",
       "clips_r1": [
-        "c02",
+        "c01",
         "c04",
         "c06"
       ],
       "clips_r2": [
-        "c01"
+        "c02"
       ],
       "short_tag": "HV02_anh"
     },
@@ -46,14 +46,14 @@
       "student_id": "HV03",
       "cvat_username": "",
       "role_r1": "Annotator + Reviewer R1 (QC chéo & Ảnh CR)",
-      "role_r2": "Annotator R2 + Gold Lead (c01)",
+      "role_r2": "Annotator R2 + Gold Lead (c02)",
       "clips_r1": [
-        "c01",
+        "c02",
         "c05",
         "c07"
       ],
       "clips_r2": [
-        "c02"
+        "c01"
       ],
       "short_tag": "HV03_cuong"
     },
@@ -65,20 +65,20 @@
       "role_r1": "Annotator + Guideline Owner R1 (v0, Edge-cases & CR)",
       "role_r2": "Annotator R2 + Biên tập 5 Slide Present",
       "clips_r1": [
-        "c01",
+        "c02",
         "c08",
         "c10"
       ],
       "clips_r2": [
-        "c02"
+        "c01"
       ],
       "short_tag": "HV04_hung"
     }
   ],
   "tasks": [
     {
-      "task_name": "team01_c02_HV01_duy",
-      "clip_id": "c02",
+      "task_name": "team01_c01_HV01_duy",
+      "clip_id": "c01",
       "round": 1,
       "is_overlap": true,
       "subset": "Overlap",
@@ -87,10 +87,10 @@
       "student_id": "HV01",
       "cvat_username": "basduy05",
       "role": "Annotator + Data Lead",
-      "task_id": 66,
-      "job_id": 64,
+      "task_id": 69,
+      "job_id": 67,
       "assignee_id": 1,
-      "job_url": "http://localhost:8080/tasks/66/jobs/64"
+      "job_url": "http://localhost:8080/tasks/69/jobs/67"
     },
     {
       "task_name": "team01_c09_HV01_duy",
