@@ -19,12 +19,28 @@
 ## 2. Kiểm tra Chất lượng Video Track (`QCV-21..24`) từng File / Thành viên
 | File XML | Số Track | Số Hình | QCV-21 (ID) | QCV-22 (Flicker) | QCV-23 (Giật) | QCV-24 (Occluded) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| *(Chưa có file XML nào trong `cvat_export/`)* | 0 | 0 | 0 | 0 | 0 | 0 |
+| `team01_c01_gold.xml` | 13 | 179 | 0 | 0 | 11 | 11 |
+| `team01_c01_HV01_duy.xml` | 9 | 141 | 0 | 1 | 7 | 0 |
+| `team01_c01_HV02_anh.xml` | 10 | 149 | 0 | 0 | 20 | 7 |
+| `team01_c02_gold.xml` | 14 | 280 | 0 | 0 | 5 | 0 |
+| `team01_c02_HV03_cuong.xml` | 14 | 280 | 0 | 0 | 5 | 0 |
+| `team01_c02_HV04_hung.xml` | 9 | 180 | 0 | 0 | 11 | 0 |
+| `team01_c03_HV01_duy.xml` | 5 | 91 | 0 | 0 | 1 | 0 |
+| `team01_c04_HV04_hung.xml` | 9 | 180 | 0 | 0 | 2 | 0 |
+| `team01_c05_HV02_anh.xml` | 13 | 141 | 0 | 0 | 12 | 0 |
+| `team01_c06_HV02_anh.xml` | 1 | 20 | 0 | 0 | 7 | 0 |
+| `team01_c07_HV03_cuong.xml` | 8 | 98 | 0 | 0 | 18 | 0 |
+| `team01_c08_HV03_cuong.xml` | 10 | 142 | 0 | 0 | 15 | 0 |
+| `team01_c09_HV01_duy.xml` | 7 | 112 | 0 | 0 | 4 | 0 |
+| `team01_c10_HV04_hung.xml` | 13 | 202 | 0 | 4 | 11 | 0 |
 
 ## 3. Đo Đồng thuận (IAA) trên các Overlap Clip
-*Chưa có cặp file cùng `clip_id` (ví dụ `c01` của 2 người) trong `cvat_export/` để tính IAA.*
+| Cặp file so sánh | F1 tổng | Độ lệch vạch (px) | Cohen's kappa | ID switch | Flicker |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `team01_c01_HV01_duy.xml` vs `team01_c01_HV02_anh.xml` | **0.414** | N/A | 0.789 | 0 | 1 |
+| `team01_c02_HV03_cuong.xml` vs `team01_c02_HV04_hung.xml` | **0.717** | 5.08 px | 0.715 | 0 | 0 |
 
 ## 4. Kết quả Gộp Dataset & Gợi ý Quyết định (Luật 5 bước)
-- **File XML gộp 200 frame:** `Chưa tạo`
-- **Tổng số hình đã kiểm tự động:** `0` · **Lỗi chính (QCV-21+22):** `0` (0.00%) · **Lỗi nhẹ (QCV-23):** `0`
-- **Gợi ý quyết định:** **CHƯA ĐỦ MẪU KIỂM (< 60 nhãn) — Cần gán & kiểm thêm**
+- **File XML gộp 200 frame:** `merged_dataset\merged_annotations.xml`
+- **Tổng số hình đã kiểm tự động:** `2195` · **Lỗi chính (QCV-21+22):** `5` (0.23%) · **Lỗi nhẹ (QCV-23):** `129`
+- **Gợi ý quyết định:** **Hold (cần bổ sung/xác nhận thông tin giấy phép QCD-25 trong sources.csv)**

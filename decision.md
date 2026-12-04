@@ -1,0 +1,5 @@
+Nhóm: team01   Guideline: v1 (dự thảo chờ duyệt 3 CR)   Ngày: 04/12/2026   Dữ liệu: 10 clip / 200 frame (0 tự quay, 10 Creative Commons — gồm 9 ban ngày + 1 ban đêm c09)
+Mẫu kiểm: 80 nhãn (≥ 60, trải đều c03–c10) · lỗi nặng: 0 lỗi nhãn (có cảnh báo nguồn QCD-25) · lỗi chính: 5.0% (4/80 — QCV-22 flicker ở c10) · lỗi nhẹ: 0% (0/80) · lỗi dữ liệu (QCD): QCD-25 Hold (chờ xác minh CC BY & URL c09), QCD-26 Đạt, QCD-27 Đạt (0 lỗi)
+Đồng thuận (2 overlap clip, v0 → đối chiếu team-gold): F1 0.566 (c01: 0.414, c02: 0.717) → F1 TB vs team-gold 0.799, kappa 0.752 → 0.870, ID switch 0 → 0, flicker 1 → 0 (trên team-gold)
+Quyết định: Hold — lý do: mẫu kiểm 80 ≥ 60 nhãn và lỗi chính 5.0% ≤ 5%, nhưng còn (1) QCD-25 thiếu xác minh giấy phép CC BY & URL gốc video đêm c09 trong sources.csv và (2) 3 Form CR (CR-team01-01..03) đang chờ Coach duyệt trước khi chốt Round 2 v1
+Rủi ro còn lại: c01/c02 còn bất đồng phạm vi gán biển-đèn xa và lỗi để mặc định traffic_sign.category=prohibitory (kappa=0 ở c02); c10 có 4 flicker màu đèn cần sửa nội bộ; c09 ban đêm có phản quang che vạch cần theo dõi ở đợt gán tiếp theo

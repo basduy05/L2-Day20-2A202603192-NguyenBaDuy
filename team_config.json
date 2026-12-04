@@ -10,8 +10,8 @@
       "role_r2": "Reviewer R2 (Gold c01, QC 2 & Memo)",
       "clips_r1": [
         "c01",
-        "c09",
-        "c03"
+        "c03",
+        "c09"
       ],
       "clips_r2": [
         "c02"
@@ -27,7 +27,7 @@
       "role_r2": "Guideline Owner R2 (v1, Changelog & IAA v1)",
       "clips_r1": [
         "c01",
-        "c04",
+        "c05",
         "c06"
       ],
       "clips_r2": [
@@ -44,8 +44,8 @@
       "role_r2": "Annotator R2 + Gold Lead (c02)",
       "clips_r1": [
         "c02",
-        "c05",
-        "c07"
+        "c07",
+        "c08"
       ],
       "clips_r2": [
         "c01"
@@ -58,10 +58,10 @@
       "student_id": "HV04",
       "cvat_username": "",
       "role_r1": "Annotator + Guideline Owner R1 (v0, Edge-cases & CR)",
-      "role_r2": "Annotator R2 + Biên tập 5 Slide Present",
+      "role_r2": "Annotator R2 + 5 Slide Present",
       "clips_r1": [
         "c02",
-        "c08",
+        "c04",
         "c10"
       ],
       "clips_r2": [
