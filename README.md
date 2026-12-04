@@ -1,6 +1,6 @@
 # Lab Ngày 20 · Xưởng nhãn video Road/SVM
 
-Bài thực hành AI20K K5 về gán nhãn video giao thông bằng CVAT, kiểm tra chất lượng nhãn và đo mức đồng thuận giữa người gán nhãn (IAA). Dữ liệu gồm 10 clip (`c01`–`c10`), mỗi clip có 20 ảnh. Cả bốn thành viên gán nhãn độc lập trên `c01` và `c02` để đo IAA.
+Bài thực hành AI20K K5 về gán nhãn video giao thông bằng CVAT, kiểm tra chất lượng nhãn và đo mức đồng thuận giữa người gán nhãn (IAA). Dữ liệu gồm 10 clip (`c01`–`c10`), mỗi clip có 20 ảnh (tổng 200 frame). Chia đều 4 thành viên, **mỗi người đúng 3 clip = 60 frame**: cặp **Duy + Nhật Anh** cùng gán độc lập overlap `c01` (+ 2 clip riêng/người), cặp **Cường + Hùng** cùng gán độc lập overlap `c02` (+ 2 clip riêng/người).
 
 ## Chạy trên máy
 
@@ -13,9 +13,9 @@ python scripts/run_lab20.py
 
 | Chọn | Thao tác |
 | --- | --- |
-| `1` | Kết nối CVAT và tạo 16 job cho vòng 1. |
-| `2` | Tạo 8 job cho vòng 2 trên hai clip gán nhãn chung. |
-| `3` | Đóng gói ảnh để nhập vào CVAT thủ công. |
+| `1` | Kết nối CVAT và tạo 12 job cho vòng 1 (chia đều 3 clip = 60 frame/người). |
+| `2` | Tạo 4 job cho vòng 2 (đổi chéo overlap: Duy + Nhật Anh sửa `c02`, Cường + Hùng sửa `c01`). |
+| `3` | Đóng gói 12 file ảnh `.zip` để nhập vào CVAT thủ công. |
 | `4` | Tải nhãn theo `cvat_manifest.json`, chạy QC 2, tính IAA và gộp nhãn. |
 | `5` | Chạy QC 2, tính IAA và gộp nhãn từ các tệp XML có sẵn. |
 

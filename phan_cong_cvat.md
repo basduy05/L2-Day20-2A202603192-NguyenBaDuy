@@ -14,6 +14,5 @@
 | Round | Clip | Loại | Họ tên | Mã HV | Tên Task | Link Job / File ZIP |
 | :---: | :---: | :---: | :--- | :---: | :--- | :--- |
 | R1 | `c01` | Overlap | Nguyễn Bá Duy | `HV01` | `team01_c01_HV01_duy` | http://localhost:8080/tasks/54/jobs/52 |
-| R1 | `c02` | Overlap | Nguyễn Bá Duy | `HV01` | `team01_c02_HV01_duy` | http://localhost:8080/tasks/55/jobs/53 |
 | R1 | `c03` | Private | Nguyễn Bá Duy | `HV01` | `team01_c03_HV01_duy` | http://localhost:8080/tasks/56/jobs/54 |
 | R1 | `c04` | Private | Nguyễn Bá Duy | `HV01` | `team01_c04_HV01_duy` | http://localhost:8080/tasks/57/jobs/55 |

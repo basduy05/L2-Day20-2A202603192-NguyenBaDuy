@@ -10,12 +10,10 @@
       "role_r2": "Reviewer (QC 2 & Memo)",
       "clips_r1": [
         "c01",
-        "c02",
         "c03",
         "c04"
       ],
       "clips_r2": [
-        "c01",
         "c02"
       ],
       "short_tag": "HV01_duy"
@@ -29,12 +27,10 @@
       "role_r2": "Guideline Owner (v1 & IAA v1)",
       "clips_r1": [
         "c01",
-        "c02",
         "c05",
         "c06"
       ],
       "clips_r2": [
-        "c01",
         "c02"
       ],
       "short_tag": "HV02_anh"
@@ -47,14 +43,12 @@
       "role_r1": "Annotator + Reviewer R1",
       "role_r2": "Annotator R2 + Gold Lead (c01)",
       "clips_r1": [
-        "c01",
         "c02",
         "c07",
         "c08"
       ],
       "clips_r2": [
-        "c01",
-        "c02"
+        "c01"
       ],
       "short_tag": "HV03_cuong"
     },
@@ -66,14 +60,12 @@
       "role_r1": "Annotator + Guideline Owner R1",
       "role_r2": "Annotator R2 + Gold Lead (c02) & Slide",
       "clips_r1": [
-        "c01",
         "c02",
         "c09",
         "c10"
       ],
       "clips_r2": [
-        "c01",
-        "c02"
+        "c01"
       ],
       "short_tag": "HV04_hung"
     }

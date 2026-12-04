@@ -46,8 +46,8 @@ DEFAULT_MEMBERS = [
         "cvat_username": "",
         "role_r1": "Annotator + Data Lead",
         "role_r2": "Reviewer (QC 2 & Memo)",
-        "clips_r1": ["c01", "c02", "c03", "c04"],
-        "clips_r2": ["c01", "c02"],
+        "clips_r1": ["c01", "c03", "c04"],
+        "clips_r2": ["c02"],
     },
     {
         "slot": "m2",
@@ -56,8 +56,8 @@ DEFAULT_MEMBERS = [
         "cvat_username": "",
         "role_r1": "Annotator + Pre-label & IAA Lead",
         "role_r2": "Guideline Owner (v1 & IAA v1)",
-        "clips_r1": ["c01", "c02", "c05", "c06"],
-        "clips_r2": ["c01", "c02"],
+        "clips_r1": ["c01", "c05", "c06"],
+        "clips_r2": ["c02"],
     },
     {
         "slot": "m3",
@@ -66,8 +66,8 @@ DEFAULT_MEMBERS = [
         "cvat_username": "",
         "role_r1": "Annotator + Reviewer R1",
         "role_r2": "Annotator R2 + Gold Lead (c01)",
-        "clips_r1": ["c01", "c02", "c07", "c08"],
-        "clips_r2": ["c01", "c02"],
+        "clips_r1": ["c02", "c07", "c08"],
+        "clips_r2": ["c01"],
     },
     {
         "slot": "m4",
@@ -76,8 +76,8 @@ DEFAULT_MEMBERS = [
         "cvat_username": "",
         "role_r1": "Annotator + Guideline Owner R1",
         "role_r2": "Annotator R2 + Gold Lead (c02) & Slide",
-        "clips_r1": ["c01", "c02", "c09", "c10"],
-        "clips_r2": ["c01", "c02"],
+        "clips_r1": ["c02", "c09", "c10"],
+        "clips_r2": ["c01"],
     },
 ]
 

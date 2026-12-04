@@ -15,12 +15,10 @@
       "role_r2": "Reviewer (QC 2 & Memo)",
       "clips_r1": [
         "c01",
-        "c02",
         "c03",
         "c04"
       ],
       "clips_r2": [
-        "c01",
         "c02"
       ],
       "short_tag": "HV01_duy"
@@ -34,12 +32,10 @@
       "role_r2": "Guideline Owner (v1 & IAA v1)",
       "clips_r1": [
         "c01",
-        "c02",
         "c05",
         "c06"
       ],
       "clips_r2": [
-        "c01",
         "c02"
       ],
       "short_tag": "HV02_anh"
@@ -52,14 +48,12 @@
       "role_r1": "Annotator + Reviewer R1",
       "role_r2": "Annotator R2 + Gold Lead (c01)",
       "clips_r1": [
-        "c01",
         "c02",
         "c07",
         "c08"
       ],
       "clips_r2": [
-        "c01",
-        "c02"
+        "c01"
       ],
       "short_tag": "HV03_cuong"
     },
@@ -71,14 +65,12 @@
       "role_r1": "Annotator + Guideline Owner R1",
       "role_r2": "Annotator R2 + Gold Lead (c02) & Slide",
       "clips_r1": [
-        "c01",
         "c02",
         "c09",
         "c10"
       ],
       "clips_r2": [
-        "c01",
-        "c02"
+        "c01"
       ],
       "short_tag": "HV04_hung"
     }
@@ -99,22 +91,6 @@
       "job_id": 52,
       "assignee_id": 1,
       "job_url": "http://localhost:8080/tasks/54/jobs/52"
-    },
-    {
-      "task_name": "team01_c02_HV01_duy",
-      "clip_id": "c02",
-      "round": 1,
-      "is_overlap": true,
-      "subset": "Overlap",
-      "member_slot": "m1",
-      "full_name": "Nguyễn Bá Duy",
-      "student_id": "HV01",
-      "cvat_username": "basduy05",
-      "role": "Annotator + Data Lead",
-      "task_id": 55,
-      "job_id": 53,
-      "assignee_id": 1,
-      "job_url": "http://localhost:8080/tasks/55/jobs/53"
     },
     {
       "task_name": "team01_c03_HV01_duy",
