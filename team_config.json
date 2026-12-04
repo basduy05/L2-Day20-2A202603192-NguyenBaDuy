@@ -1,0 +1,81 @@
+{
+  "team_code": "team01",
+  "members": [
+    {
+      "slot": "m1",
+      "full_name": "Nguyễn Bá Duy",
+      "student_id": "HV01",
+      "cvat_username": "basduy05",
+      "role_r1": "Annotator + Data Lead",
+      "role_r2": "Reviewer (QC 2 & Memo)",
+      "clips_r1": [
+        "c01",
+        "c02",
+        "c03",
+        "c04"
+      ],
+      "clips_r2": [
+        "c01",
+        "c02"
+      ],
+      "short_tag": "HV01_duy"
+    },
+    {
+      "slot": "m2",
+      "full_name": "Hoàng Nhật Anh",
+      "student_id": "HV02",
+      "cvat_username": "",
+      "role_r1": "Annotator + Pre-label & IAA Lead",
+      "role_r2": "Guideline Owner (v1 & IAA v1)",
+      "clips_r1": [
+        "c01",
+        "c02",
+        "c05",
+        "c06"
+      ],
+      "clips_r2": [
+        "c01",
+        "c02"
+      ],
+      "short_tag": "HV02_anh"
+    },
+    {
+      "slot": "m3",
+      "full_name": "Nguyễn Đức Cường",
+      "student_id": "HV03",
+      "cvat_username": "",
+      "role_r1": "Annotator + Reviewer R1",
+      "role_r2": "Annotator R2 + Gold Lead (c01)",
+      "clips_r1": [
+        "c01",
+        "c02",
+        "c07",
+        "c08"
+      ],
+      "clips_r2": [
+        "c01",
+        "c02"
+      ],
+      "short_tag": "HV03_cuong"
+    },
+    {
+      "slot": "m4",
+      "full_name": "Phạm Mạnh Hùng",
+      "student_id": "HV04",
+      "cvat_username": "",
+      "role_r1": "Annotator + Guideline Owner R1",
+      "role_r2": "Annotator R2 + Gold Lead (c02) & Slide",
+      "clips_r1": [
+        "c01",
+        "c02",
+        "c09",
+        "c10"
+      ],
+      "clips_r2": [
+        "c01",
+        "c02"
+      ],
+      "short_tag": "HV04_hung"
+    }
+  ]
+}

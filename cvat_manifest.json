@@ -1,0 +1,152 @@
+{
+  "cvat_url": "http://localhost:8080",
+  "org": "",
+  "admin_username": "basduy05",
+  "team_code": "team01",
+  "project_id": 12,
+  "project_url": "http://localhost:8080/projects/12",
+  "members": [
+    {
+      "slot": "m1",
+      "full_name": "Nguyễn Bá Duy",
+      "student_id": "HV01",
+      "cvat_username": "basduy05",
+      "role_r1": "Annotator + Data Lead",
+      "role_r2": "Reviewer (QC 2 & Memo)",
+      "clips_r1": [
+        "c01",
+        "c02",
+        "c03",
+        "c04"
+      ],
+      "clips_r2": [
+        "c01",
+        "c02"
+      ],
+      "short_tag": "HV01_duy"
+    },
+    {
+      "slot": "m2",
+      "full_name": "Hoàng Nhật Anh",
+      "student_id": "HV02",
+      "cvat_username": "",
+      "role_r1": "Annotator + Pre-label & IAA Lead",
+      "role_r2": "Guideline Owner (v1 & IAA v1)",
+      "clips_r1": [
+        "c01",
+        "c02",
+        "c05",
+        "c06"
+      ],
+      "clips_r2": [
+        "c01",
+        "c02"
+      ],
+      "short_tag": "HV02_anh"
+    },
+    {
+      "slot": "m3",
+      "full_name": "Nguyễn Đức Cường",
+      "student_id": "HV03",
+      "cvat_username": "",
+      "role_r1": "Annotator + Reviewer R1",
+      "role_r2": "Annotator R2 + Gold Lead (c01)",
+      "clips_r1": [
+        "c01",
+        "c02",
+        "c07",
+        "c08"
+      ],
+      "clips_r2": [
+        "c01",
+        "c02"
+      ],
+      "short_tag": "HV03_cuong"
+    },
+    {
+      "slot": "m4",
+      "full_name": "Phạm Mạnh Hùng",
+      "student_id": "HV04",
+      "cvat_username": "",
+      "role_r1": "Annotator + Guideline Owner R1",
+      "role_r2": "Annotator R2 + Gold Lead (c02) & Slide",
+      "clips_r1": [
+        "c01",
+        "c02",
+        "c09",
+        "c10"
+      ],
+      "clips_r2": [
+        "c01",
+        "c02"
+      ],
+      "short_tag": "HV04_hung"
+    }
+  ],
+  "tasks": [
+    {
+      "task_name": "team01_c01_HV01_duy",
+      "clip_id": "c01",
+      "round": 1,
+      "is_overlap": true,
+      "subset": "Overlap",
+      "member_slot": "m1",
+      "full_name": "Nguyễn Bá Duy",
+      "student_id": "HV01",
+      "cvat_username": "basduy05",
+      "role": "Annotator + Data Lead",
+      "task_id": 54,
+      "job_id": 52,
+      "assignee_id": 1,
+      "job_url": "http://localhost:8080/tasks/54/jobs/52"
+    },
+    {
+      "task_name": "team01_c02_HV01_duy",
+      "clip_id": "c02",
+      "round": 1,
+      "is_overlap": true,
+      "subset": "Overlap",
+      "member_slot": "m1",
+      "full_name": "Nguyễn Bá Duy",
+      "student_id": "HV01",
+      "cvat_username": "basduy05",
+      "role": "Annotator + Data Lead",
+      "task_id": 55,
+      "job_id": 53,
+      "assignee_id": 1,
+      "job_url": "http://localhost:8080/tasks/55/jobs/53"
+    },
+    {
+      "task_name": "team01_c03_HV01_duy",
+      "clip_id": "c03",
+      "round": 1,
+      "is_overlap": false,
+      "subset": "Private",
+      "member_slot": "m1",
+      "full_name": "Nguyễn Bá Duy",
+      "student_id": "HV01",
+      "cvat_username": "basduy05",
+      "role": "Annotator + Data Lead",
+      "task_id": 56,
+      "job_id": 54,
+      "assignee_id": 1,
+      "job_url": "http://localhost:8080/tasks/56/jobs/54"
+    },
+    {
+      "task_name": "team01_c04_HV01_duy",
+      "clip_id": "c04",
+      "round": 1,
+      "is_overlap": false,
+      "subset": "Private",
+      "member_slot": "m1",
+      "full_name": "Nguyễn Bá Duy",
+      "student_id": "HV01",
+      "cvat_username": "basduy05",
+      "role": "Annotator + Data Lead",
+      "task_id": 57,
+      "job_id": 55,
+      "assignee_id": 1,
+      "job_url": "http://localhost:8080/tasks/57/jobs/55"
+    }
+  ]
+}

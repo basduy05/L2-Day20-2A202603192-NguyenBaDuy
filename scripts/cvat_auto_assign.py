@@ -174,7 +174,7 @@ class CvatClient:
         self.base_url = base_url.rstrip("/")
         self.org = org.strip()
         self.session = requests.Session()
-        self.session.headers.update({"Accept": "application/json"})
+        self.session.headers.update({"Accept": "application/vnd.cvat+json, application/json;q=0.9, */*;q=0.8"})
         self.login(username, password)
 
     def _params(self, extra: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -331,7 +331,7 @@ class CvatClient:
             print(f"  [!] Khong the gan assignee cho job {job_id} ({resp.status_code}): {resp.text}")
 
 
-def resolve_cvat_users(client: CvatClient, cfg: dict[str, Any]) -> dict[str, int | None]:
+def resolve_cvat_users(client: CvatClient, cfg: dict[str, Any], auto_yes: bool = False) -> dict[str, int | None]:
     print("\n=== TIM TAI KHOAN CVAT CUA 4 THANH VIEN ===")
     resolved: dict[str, int | None] = {}
     for m in cfg["members"]:
@@ -345,14 +345,21 @@ def resolve_cvat_users(client: CvatClient, cfg: dict[str, Any]) -> dict[str, int
             m["cvat_username"] = users[0]["username"]
             print(f"  [OK] {m['full_name']} ({m['student_id']}) -> CVAT '{users[0]['username']}' (id={uid})")
         elif len(users) > 1:
-            print(f"  Tim thay nhieu tai khoan cho {m['full_name']} ({m['student_id']}):")
-            for i, u in enumerate(users, start=1):
-                print(f"    [{i}] username={u['username']} | {u.get('first_name','')} {u.get('last_name','')} (id={u['id']})")
-            pick = input("  Chon so (Enter de bo qua): ").strip()
-            if pick.isdigit() and 1 <= int(pick) <= len(users):
-                u = users[int(pick) - 1]
+            if auto_yes:
+                exact = [u for u in users if u["username"].lower() == q.lower()]
+                u = exact[0] if exact else users[0]
                 uid = u["id"]
                 m["cvat_username"] = u["username"]
+                print(f"  [OK] {m['full_name']} -> tu chon CVAT '{u['username']}' (id={uid})")
+            else:
+                print(f"  Tim thay nhieu tai khoan cho {m['full_name']} ({m['student_id']}):")
+                for i, u in enumerate(users, start=1):
+                    print(f"    [{i}] username={u['username']} | {u.get('first_name','')} {u.get('last_name','')} (id={u['id']})")
+                pick = input("  Chon so (Enter de bo qua): ").strip()
+                if pick.isdigit() and 1 <= int(pick) <= len(users):
+                    u = users[int(pick) - 1]
+                    uid = u["id"]
+                    m["cvat_username"] = u["username"]
         else:
             print(f"  [!] Khong tim thay user CVAT '{q}' cho {m['full_name']} (se tao task chua gan assignee).")
         resolved[m["slot"]] = uid
@@ -406,7 +413,35 @@ def write_assignment_markdown(cfg: dict[str, Any], tasks: list[dict[str, Any]], 
     ASSIGN_MD_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def run_online_assign(cfg: dict[str, Any], round_num: int) -> None:
+def filter_plan(plan: list[dict[str, Any]], only_member: str | None) -> list[dict[str, Any]]:
+    if not only_member:
+        return plan
+    q = slugify_ascii(only_member)
+    filtered = [
+        item for item in plan
+        if q in (
+            slugify_ascii(item["member_slot"]),
+            slugify_ascii(item["student_id"]),
+            short_name(item["full_name"]),
+            slugify_ascii(item["full_name"]),
+        )
+        or q in slugify_ascii(item["full_name"])
+    ]
+    if not filtered:
+        raise ValueError(f"Khong tim thay thanh vien khop '{only_member}'.")
+    return filtered
+
+
+def run_online_assign(
+    cfg: dict[str, Any],
+    round_num: int,
+    only_member: str | None = None,
+    cvat_url_arg: str | None = None,
+    org_arg: str | None = None,
+    username_arg: str | None = None,
+    password_arg: str | None = None,
+    auto_yes: bool = False,
+) -> None:
     if not LABELS_FILE.exists():
         raise FileNotFoundError(f"Khong tim thay file nhan {LABELS_FILE}")
     labels = json.loads(LABELS_FILE.read_text(encoding="utf-8"))
@@ -416,19 +451,21 @@ def run_online_assign(cfg: dict[str, Any], round_num: int) -> None:
         existing_manifest = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
 
     print("\n=== KET NOI CVAT SERVER ===")
-    cvat_url = prompt_default("URL CVAT", existing_manifest.get("cvat_url", "https://app.cvat.ai"))
-    org = prompt_default("Ten Organization tren CVAT (Enter neu dung ca nhan)", existing_manifest.get("org", ""))
-    username = prompt_default("Username CVAT cua truong nhom", existing_manifest.get("admin_username", ""))
-    password = getpass.getpass("Password CVAT (khong hien thi khi go): ")
+    default_url = existing_manifest.get("cvat_url", "http://localhost:8080")
+    cvat_url = cvat_url_arg or os.environ.get("CVAT_URL") or (default_url if auto_yes else prompt_default("URL CVAT", default_url))
+    org = org_arg if org_arg is not None else (os.environ.get("CVAT_ORG", "") if auto_yes else prompt_default("Ten Organization tren CVAT (Enter neu dung ca nhan)", existing_manifest.get("org", "")))
+    username = username_arg or os.environ.get("CVAT_USERNAME") or prompt_default("Username CVAT", existing_manifest.get("admin_username", ""))
+    password = password_arg or os.environ.get("CVAT_PASSWORD") or getpass.getpass("Password CVAT (khong hien thi khi go): ")
 
     client = CvatClient(cvat_url, username, password, org=org)
-    user_map = resolve_cvat_users(client, cfg)
+    user_map = resolve_cvat_users(client, cfg, auto_yes=auto_yes)
 
     project_id = existing_manifest.get("project_id")
     if project_id and existing_manifest.get("cvat_url") == cvat_url.rstrip("/"):
-        use_old = input(f"Dung lai Project ID={project_id} da tao truoc do? (Y/n): ").strip().lower()
-        if use_old not in ("", "y", "yes"):
-            project_id = None
+        if not auto_yes:
+            use_old = input(f"Dung lai Project ID={project_id} da tao truoc do? (Y/n): ").strip().lower()
+            if use_old not in ("", "y", "yes"):
+                project_id = None
 
     if not project_id:
         proj_name = f"AI20K_Day20_RoadSVM_{cfg['team_code']}"
@@ -436,7 +473,7 @@ def run_online_assign(cfg: dict[str, Any], round_num: int) -> None:
         project_id = proj["id"]
         print(f"[OK] Da tao CVAT Project '{proj_name}' (id={project_id})")
 
-    plan = build_job_plan(cfg, round_num)
+    plan = filter_plan(build_job_plan(cfg, round_num), only_member)
     created_tasks = list(existing_manifest.get("tasks", []))
 
     print(f"\n=== TAO & UPLOAD {len(plan)} TASK/JOB ROUND {round_num} LEN CVAT ===")
@@ -483,17 +520,46 @@ def run_online_assign(cfg: dict[str, Any], round_num: int) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Tu dong chia 10 clip (200 frame) len CVAT theo Ho ten & Ma HV.")
-    parser.add_argument("--round", type=int, choices=[1, 2], default=1, help="Chon Round 1 (12 job) hoac Round 2 (4 job doi vai).")
+    parser.add_argument("--round", type=int, choices=[1, 2], default=1, help="Chon Round 1 (16 job) hoac Round 2 (8 job doi vai).")
+    parser.add_argument("--only-member", type=str, default=None, help="Chi tao job cho 1 thanh vien (VD: duy, nhatanh, cuong, hung hoac m1..m4).")
+    parser.add_argument("--url", type=str, default=None, help="URL CVAT (mac dinh http://localhost:8080).")
+    parser.add_argument("--org", type=str, default=None, help="Ten Organization CVAT.")
+    parser.add_argument("--username", type=str, default=None, help="Username CVAT.")
+    parser.add_argument("--password", type=str, default=None, help="Password CVAT (hoac dung bien moi truong CVAT_PASSWORD).")
+    parser.add_argument("--yes", action="store_true", help="Chay tu dong khong hoi xac nhan.")
     parser.add_argument("--offline", action="store_true", help="Chi dong goi .zip theo Ma HV & xuat bang phan cong, khong goi API.")
     parser.add_argument("--reconfigure", action="store_true", help="Nhap lai Ho ten, Ma HV va CVAT username cua 4 thanh vien.")
     args = parser.parse_args()
 
-    cfg = load_or_input_team_config(reconfigure=args.reconfigure)
+    if args.yes and not TEAM_CONFIG_FILE.exists():
+        # Khoi tao nhanh team_config mac dinh de chay khong can prompt
+        members = []
+        for idx, dm in enumerate(DEFAULT_MEMBERS, start=1):
+            e = dict(dm)
+            e["student_id"] = e["student_id"] or f"HV0{idx}"
+            e["short_tag"] = f"{e['student_id']}_{short_name(e['full_name'])}"
+            members.append(e)
+        cfg = {"team_code": "team01", "members": members}
+        TEAM_CONFIG_FILE.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    elif args.yes and TEAM_CONFIG_FILE.exists():
+        cfg = json.loads(TEAM_CONFIG_FILE.read_text(encoding="utf-8"))
+    else:
+        cfg = load_or_input_team_config(reconfigure=args.reconfigure)
+
     if args.offline:
-        plan = build_job_plan(cfg, args.round)
+        plan = filter_plan(build_job_plan(cfg, args.round), args.only_member)
         package_offline_zips(cfg, plan)
     else:
-        run_online_assign(cfg, args.round)
+        run_online_assign(
+            cfg,
+            args.round,
+            only_member=args.only_member,
+            cvat_url_arg=args.url,
+            org_arg=args.org,
+            username_arg=args.username,
+            password_arg=args.password,
+            auto_yes=args.yes,
+        )
 
 
 if __name__ == "__main__":

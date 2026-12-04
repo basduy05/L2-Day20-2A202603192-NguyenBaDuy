@@ -75,6 +75,7 @@ def download_annotations_from_cvat(round_filter: int | None = None) -> None:
     password = getpass.getpass("Password CVAT: ")
 
     sess = requests.Session()
+    sess.headers.update({"Accept": "application/vnd.cvat+json, application/json;q=0.9, */*;q=0.8"})
     r = sess.post(f"{base_url}/api/auth/login", json={"username": username, "password": password}, timeout=20)
     if r.status_code >= 400:
         raise RuntimeError(f"Dang nhap that bai ({r.status_code}): {r.text}")
